@@ -28,8 +28,10 @@ msbuild VijuPrintTracker.sln /p:Configuration=Release /p:Platform=x64
 
 ## Outputs
 Separate architecture packages are produced because `SQLite.Interop.dll` is native code:
-- `dist\VIJU-PRINT-TRACKER-Windows-x86.zip` (contains `VIJU-PRINT-TRACKER.exe` + `VijuPrintTracker.Service.exe` + x86 native SQLite interop)
-- `dist\VIJU-PRINT-TRACKER-Windows-x64.zip` (contains `VIJU-PRINT-TRACKER.exe` + `VijuPrintTracker.Service.exe` + x64 native SQLite interop)
+- `dist\VIJU-PRINT-TRACKER-x86.exe` (32-bit standalone app binary — place with DLLs from the x86 ZIP when running)
+- `dist\VIJU-PRINT-TRACKER-x64.exe` (64-bit standalone app binary — place with DLLs from the x64 ZIP when running)
+- `dist\VIJU-PRINT-TRACKER-Windows-x86.zip` (complete portable package: `VIJU-PRINT-TRACKER.exe` + `VijuPrintTracker.Service.exe` + x86 native SQLite interop)
+- `dist\VIJU-PRINT-TRACKER-Windows-x64.zip` (complete portable package: `VIJU-PRINT-TRACKER.exe` + `VijuPrintTracker.Service.exe` + x64 native SQLite interop)
 
 ## Installation & Uninstallation
 ### Portable / Non-Admin Mode

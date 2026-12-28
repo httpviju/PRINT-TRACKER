@@ -99,12 +99,17 @@ git tag v1.0.0
 git push origin main --tags`}
           </pre>
           <p className="text-xs text-[#475569]">
-            Pushing a <span className="font-mono">v*</span> tag runs <span className="font-mono">.github/workflows/release.yml</span> and publishes:
+            Push a <span className="font-mono">v*</span> tag — or click <strong>Run workflow</strong> in GitHub Actions (default tag <span className="font-mono">v1.0.0</span>) — to publish all 4 assets directly inside <strong>Releases</strong>:
           </p>
           <ul className="space-y-1 font-mono text-xs text-[#0F172A]">
+            <li>VIJU-PRINT-TRACKER-x86.exe</li>
+            <li>VIJU-PRINT-TRACKER-x64.exe</li>
             <li>VIJU-PRINT-TRACKER-Windows-x86.zip</li>
             <li>VIJU-PRINT-TRACKER-Windows-x64.zip</li>
           </ul>
+          <p className="text-[11px] text-[#64748B]">
+            Note: Download the <strong>.zip</strong> archive for portable use so <span className="font-mono">SQLite.Interop.dll</span> and <span className="font-mono">VijuPrintTracker.Service.exe</span> stay alongside the EXE.
+          </p>
         </section>
       </div>
 

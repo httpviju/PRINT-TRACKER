@@ -1,0 +1,84 @@
+name: Build and Release VIJU PRINT TRACKER
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-package:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        platform: [x86, x64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: nuget/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore VijuPrintTracker.sln
+
+      - name: Build Release (${{ matrix.platform }})
+        run: >
+          msbuild VijuPrintTracker.sln
+          /p:Configuration=Release
+          /p:Platform=${{ matrix.platform }}
+          /p:Deterministic=true
+          /m
+
+      - name: Run unit and integration tests (${{ matrix.platform }})
+        run: >
+          dotnet test tests/VijuPrintTracker.Tests/VijuPrintTracker.Tests.csproj
+          -c Release
+          --no-build
+          -p:Platform=${{ matrix.platform }}
+          --logger "trx;LogFileName=test-results-${{ matrix.platform }}.trx"
+
+      - name: Stage and package ZIP (${{ matrix.platform }})
+        shell: pwsh
+        run: |
+          $version = if ("${{ github.ref }}".StartsWith("refs/tags/v")) {
+            "${{ github.ref_name }}".TrimStart("v")
+          } else {
+            "1.0.0-ci"
+          }
+          .\scripts\package-only.ps1 -Platform "${{ matrix.platform }}" -Version "$version"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VIJU-PRINT-TRACKER-Windows-${{ matrix.platform }}
+          path: dist/VIJU-PRINT-TRACKER-Windows-${{ matrix.platform }}.zip
+          retention-days: 30
+
+  publish-release:
+    needs: build-test-package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download x86 and x64 ZIPs
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/VIJU-PRINT-TRACKER-Windows-x86.zip
+            release-assets/VIJU-PRINT-TRACKER-Windows-x64.zip

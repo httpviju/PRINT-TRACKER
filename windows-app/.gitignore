@@ -1,0 +1,12 @@
+bin/
+obj/
+dist/
+packages/
+*.user
+*.suo
+*.db
+*.db-wal
+*.db-shm
+.vs/
+TestResults/
+*.log

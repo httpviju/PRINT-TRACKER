@@ -1,0 +1,6 @@
+{
+  "name": "VIJU PRINT TRACKER",
+  "description": "Lightweight Windows 7 SP1 / 10 / 11 print monitoring utility with interactive dashboard simulator and complete C# .NET Framework 4.8 repository.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
